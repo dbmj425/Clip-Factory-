@@ -66,8 +66,7 @@ async function clipCard(c){
  </article>`;
 }
 function renderCreatorRow(c){let p={confirmed:'Permission confirmed',requested:'Permission requested',research:'Not confirmed — research only'}[c.permission];return `<div class="streamrow"><div class="creator"><div class="avatar">${esc(c.name[0]?.toUpperCase()||'?')}</div><div><b>${esc(c.name)}</b><div class="muted">${esc(c.platform)} · ${p}</div>${c.url?`<a class="creator-link small" href="${esc(c.url)}" target="_blank" rel="noopener">Open channel ↗</a>`:''}</div></div><div class="actions"><button class="btn" onclick="toggleFavorite('${c.id}')">${c.favorite?'★ Favorited':'☆ Favorite'}</button><button class="btn danger" onclick="removeCreator('${c.id}')">Remove</button></div></div>`}
-function clipCard(c){return `<article class="card clip"><div class="thumb">${c.videoId?'<span class="muted">Video saved on this device</span>':'<span class="muted">Video preview pending</span>'}<span class="duration">${esc(c.status)}</span></div><div class="clipbody"><div class="cliptitle">${esc(c.title)}</div><div class="muted">${esc(creatorName(c.creatorId))} · ${esc(c.platform||'Local upload')}</div>${c.notes?`<p class="muted">${esc(c.notes)}</p>`:''}<div class="actions">${c.status==='Needs approval'?`<button class="btn good" onclick="approve('${c.id}')">Approve</button><button class="btn danger" onclick="reject('${c.id}')">Reject</button>`:`<span class="tag green">${esc(c.status)}</span>`}</div></div></article>`}
-
+  
 async function render(){
 let pending=clips.filter(c=>c.status==='Needs approval');
 document.getElementById('metricClips').textContent=clips.length;
